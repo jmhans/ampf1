@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { lusitana } from '@/app/ui/fonts';
+import { withBasePath } from '@actfan/shared/paths';
 
 interface Category {
   name: string;
@@ -36,7 +37,7 @@ export default function BingoCardsPage() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch('/api/admin/bingo-cards');
+        const response = await fetch(withBasePath('/api/admin/bingo-cards'));
         const data = await response.json();
         setCategories(data.categories);
         setParticipants(data.participants);
@@ -98,7 +99,7 @@ export default function BingoCardsPage() {
     setResults([]);
 
     try {
-      const response = await fetch('/api/admin/bingo-cards', {
+      const response = await fetch(withBasePath('/api/admin/bingo-cards'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

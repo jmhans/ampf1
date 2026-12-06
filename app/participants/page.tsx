@@ -2,6 +2,7 @@ import { auth0 } from '@/app/lib/auth0';
 import Link from 'next/link';
 import { getAllParticipantsWithStats, getParticipantByAuth0Id } from '@/app/lib/actions/participants';
 import JoinPoolButton from './JoinPoolButton';
+import { loginHref } from '@actfan/shared/paths';
 
 export const dynamic = 'force-dynamic';
 
@@ -34,7 +35,7 @@ export default async function ParticipantsPage() {
         {!user ? (
           // Not logged in → prompt to sign in first
           <a
-            href="/auth/login?returnTo=/participants"
+            href={loginHref('/participants')}
             className="rounded-lg bg-red-600 hover:bg-red-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors"
           >
             Sign in to Join Pool

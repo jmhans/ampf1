@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { withBasePath } from '@actfan/shared/paths';
 
 const MAX_REDRAWS = 2;
 
@@ -31,7 +32,7 @@ export default function RedrawButton({
     setError(null);
 
     try {
-      const response = await fetch('/api/bingo-card/redraw', {
+      const response = await fetch(withBasePath('/api/bingo-card/redraw'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ participantId }),

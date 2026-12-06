@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { withBasePath } from '@actfan/shared/paths';
 
 export interface CardSquare {
   id: number;
@@ -69,7 +70,7 @@ function ShoutBingoButton({
   const handleShoutBingo = async () => {
     setIsLoading(true);
     try {
-      const response = await fetch('/api/bingo-shouts', {
+      const response = await fetch(withBasePath('/api/bingo-shouts'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

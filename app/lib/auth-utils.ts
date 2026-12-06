@@ -1,8 +1,6 @@
+import { isGameAdmin } from '@actfan/shared/roles';
+
+/** F1 admin (role ampf1_admin) — admins are per game on actfansports. */
 export function isAdmin(user: Record<string, unknown> | undefined): boolean {
-  if (!user) return false;
-
-  const namespace = 'https://fantasyplayofffootball.vercel.app';
-  const roles = user[`${namespace}/roles`] as string[] | undefined;
-
-  return roles?.includes('ampf1_admin') || false;
+  return isGameAdmin(user, 'f1');
 }

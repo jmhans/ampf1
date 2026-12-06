@@ -1,11 +1,15 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { LOGOUT_HREF, loginHref } from '@actfan/shared/paths';
 import { useUser } from '@auth0/nextjs-auth0/client';
 
 export default function UserDisplay() {
   const { user, isLoading } = useUser();
+  // Login/logout live on the actfansports hub, so these are plain <a> links: <Link> would add
+  // this app's /f1 basePath. usePathname() is without the basePath; loginHref() adds it back.
+  const pathname = usePathname();
   const [userMenuOpen, setUserMenuOpen] = useState(false);
 
   if (isLoading) {
@@ -43,13 +47,13 @@ export default function UserDisplay() {
                 <div className="block px-4 py-2 text-xs text-gray-500 dark:text-gray-400 border-b border-gray-100 dark:border-gray-700">
                   {user.email}
                 </div>
-                <Link
-                  href="/auth/logout"
+                <a
+                  href={LOGOUT_HREF}
                   className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
                   onClick={() => setUserMenuOpen(false)}
                 >
                   Sign Out
-                </Link>
+                </a>
               </div>
             </div>
           </>
@@ -59,11 +63,11 @@ export default function UserDisplay() {
   }
 
   return (
-    <Link
-      href="/auth/login"
+    <a
+      href={loginHref(pathname)}
       className="flex items-center rounded-lg bg-red-700 hover:bg-red-800 px-3 py-2 text-sm text-white transition-colors"
     >
       Sign In
-    </Link>
+    </a>
   );
 }
